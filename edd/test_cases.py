@@ -13,6 +13,7 @@ EDD 原则：
 这样每次迭代都能用同一套"尺子"衡量。
 """
 
+from __future__ import annotations
 from typing import Any, Optional
 from dataclasses import dataclass, field
 from enum import Enum

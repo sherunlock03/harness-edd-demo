@@ -12,6 +12,7 @@ Evaluator - 评估流程
 6. 指导改进方向
 """
 
+from __future__ import annotations
 from typing import Any, Callable, Optional
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -29,10 +30,10 @@ class SingleEvaluationResult:
     test_case_name: str
     input_data: Any
     expected_output: Any
-    actual_output: Any
+    actual_output: Optional[Any] = None
     metric_results: list[MetricResult] = field(default_factory=list)
     latency_ms: float = 0.0
-    error: str | None = None
+    error: Optional[str] = None
     
     @property
     def passed(self) -> bool:
@@ -292,7 +293,8 @@ class Evaluator:
             test_case_id=test_case.id,
             test_case_name=test_case.name,
             input_data=test_case.input,
-            expected_output=test_case.expected_output
+            expected_output=test_case.expected_output,
+            actual_output=None  # 初始化为 None，执行后更新
         )
         
         # 执行并计时

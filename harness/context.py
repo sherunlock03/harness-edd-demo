@@ -12,6 +12,7 @@ Context - 上下文管理
 参考：SWE-agent 论文、Anthropic 的长程智能体设计
 """
 
+from __future__ import annotations
 from typing import Any, Optional
 from dataclasses import dataclass, field
 from datetime import datetime

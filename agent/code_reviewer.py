@@ -4,6 +4,7 @@ Agent - 智能体实现
 这里实现一个代码审查智能体，展示 Harness 和 EDD 如何协同工作。
 """
 
+from __future__ import annotations
 from typing import Any, Optional
 from dataclasses import dataclass
 

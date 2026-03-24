@@ -10,6 +10,7 @@ Format - 结构化输出格式
 3. 包含元信息，帮助智能体做决策
 """
 
+from __future__ import annotations
 from typing import Optional
 from dataclasses import dataclass, field, asdict
 from enum import Enum

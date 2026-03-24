@@ -10,7 +10,8 @@ Tools - 工具定义（带约束）
 3. 错误信息对智能体友好（包含修复建议）
 """
 
-from typing import Any, Callable
+from __future__ import annotations
+from typing import Any, Callable, Optional
 from dataclasses import dataclass, field
 from abc import ABC, abstractmethod
 import re
@@ -21,8 +22,8 @@ class ToolResult:
     """工具执行结果"""
     success: bool
     data: Any = None
-    error: str | None = None
-    hint: str | None = None  # 给智能体的修复建议
+    error: Optional[str] = None
+    hint: Optional[str] = None  # 给智能体的修复建议
     
     def __str__(self) -> str:
         if self.success:
@@ -75,7 +76,7 @@ class FileReadTool(Tool):
         return True, ""
     
     def execute(self, filepath: str, start_line: int = 1, 
-                end_line: int | None = None) -> ToolResult:
+                end_line: Optional[int] = None) -> ToolResult:
         """
         读取文件
         

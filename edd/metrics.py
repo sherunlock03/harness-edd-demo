@@ -12,6 +12,7 @@ Metrics - 评估指标
 这样每次迭代都有明确的"北极星"指引方向。
 """
 
+from __future__ import annotations
 from typing import Any, Optional
 from abc import ABC, abstractmethod
 from dataclasses import dataclass

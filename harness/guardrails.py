@@ -9,6 +9,7 @@ Guardrails - 护栏机制
 3. 有明确的降级策略
 """
 
+from __future__ import annotations
 from typing import Callable, Any, TypeVar, Optional
 from dataclasses import dataclass
 from functools import wraps
